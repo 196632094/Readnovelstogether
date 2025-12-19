@@ -1,0 +1,77 @@
+/api/search - 搜索书籍
+📝 请求参数
+参数名	类型	必填	说明
+key	string	是	搜索关键词
+tab_type	string	否	搜索类型：3=小说，2=听书，8=漫画，11=短剧，默认为3
+offset	integer	否	偏移量，用于分页，默认0
+https://fq.shusan.cn/api/search
+GET
+/api/detail - 获取书籍详情
+https://fq.shusan.cn/api/detail
+📋 复制
+获取书籍的详细信息，包括书名、作者、简介、封面等元数据。
+📝 请求参数
+参数名	类型	必填	说明
+book_id	string	是	书籍ID
+GET
+/api/book - 获取书籍目录
+https://fq.shusan.cn/api/book
+📋 复制
+获取书籍的完整章节目录列表，包括所有卷和章节信息。
+📝 请求参数
+参数名	类型	必填	说明
+book_id	string	是	书籍ID（也可使用bookId参数）
+
+/api/content - 获取内容（统一接口）
+https://fq.shusan.cn/api/content
+📋 复制
+统一的内容获取接口，支持小说、听书、短剧、漫画、批量等多种类型的内容获取。根据tab参数决定返回的内容类型。
+📝 请求参数
+参数名	类型	必填	说明
+tab	string	是	内容类型：小说、听书、短剧、漫画、批量
+item_id	string	条件	单个章节/视频/漫画ID（小说、听书、短剧、漫画必填）
+item_ids	string	条件	多个章节ID，逗号分隔（批量时必填）
+book_id	string	否	书籍ID（批量获取时需要）
+show_html	string	否	漫画是否返回HTML格式（0或1，默认0）
+tone_id	string	否	有声书音色ID（听书时使用，默认0）
+async	string	否	漫画异步模式（0或1，默认1）
+💡 Tab参数说明：
+小说 - 获取单个小说章节（需要item_id）
+
+听书 - 获取有声书音频地址（需要item_id，可选tone_id）
+
+短剧 - 获取短剧视频信息（需要item_id）
+
+漫画 - 获取漫画图片（需要item_id）
+
+批量 - 批量获取多个章节内容（需要item_ids和book_id）
+GET
+/api/comment - 获取评论
+https://fq.shusan.cn/api/comment
+📋 复制
+获取书籍、章节或其他内容的评论列表，支持分页。
+参数名	类型	必填	说明
+book_id	string	是	书籍ID
+count	integer	否	每页数量，默认20
+offset	integer	否	偏移量，默认0
+GET
+/api/device/pool - 设备池状态
+https://fq.shusan.cn/api/device/pool
+📋 复制
+
+所有接口返回统一的JSON格式：
+
+
+{
+  "code": 200,
+  "message": "success",
+  "data": {...},
+  "elapsed_ms": 150
+}
+⚠️ 错误码说明
+错误码	说明
+200	请求成功
+400	请求参数错误
+403	未授权或授权已过期
+404	资源不存在
+500	服务器内部错误
